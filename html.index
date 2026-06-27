@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Farah ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ff8fc1,#ffd7ea,#ffeef7);
+overflow:hidden;
+height:100vh;
+text-align:center;
+color:white;
+}
+
+h1{
+margin-top:30px;
+font-size:40px;
+text-shadow:0 0 12px hotpink;
+}
+
+h2{
+margin-top:15px;
+}
+
+p{
+font-size:20px;
+margin:15px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:white;
+color:#ff2f7d;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+#start,
+#game,
+#finish{
+
+width:100%;
+height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+}
+
+#game,
+#finish{
+display:none;
+}
+
+#playArea{
+
+position:relative;
+width:100%;
+height:65vh;
+
+}
+
+.item{
+
+position:absolute;
+font-size:46px;
+cursor:pointer;
+transition:.2s;
+
+}
+
+.item:hover{
+
+transform:scale(1.15);
+
+}
+
+.balloon{
+
+position:absolute;
+bottom:-80px;
+font-size:42px;
+animation:float 8s linear infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+.confetti{
+
+position:absolute;
+font-size:22px;
+animation:fall 4s linear forwards;
+
+}
+
+@keyframes fall{
+
+0%{
+
+transform:translateY(-60px);
+
+}
+
+100%{
+
+transform:translateY(110vh);
+
+}
+
+}
+
+#score{
+
+font-size:28px;
+margin:15px;
+
+}
+
+#message{
+
+font-size:24px;
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="balloon" style="left:8%;animation-delay:0s;">🎈</div>
+<div class="balloon" style="left:25%;animation-delay:2s;">🎈</div>
+<div class="balloon" style="left:45%;animation-delay:1s;">🎈</div>
+<div class="balloon" style="left:65%;animation-delay:4s;">🎈</div>
+<div class="balloon" style="left:85%;animation-delay:3s;">🎈</div>
+
+<div id="start">
+
+<h1>🎂 Happy Birthday Farah 🎂</h1>
+
+<p>
+This little game was made especially for you ❤️
+</p>
+
+<button onclick="startGame()">
+
+Start 🎁
+
+</button>
+
+</div>
+
+<div id="game">
+
+<h2 id="title">
+
+Collect 10 Hearts ❤️
+
+</h2>
+
+<div id="score">
+
+0 / 10
+
+</div>
+
+<div id="playArea"></div>
+
+<div id="message"></div>
+
+</div>
+
+<div id="finish">
+
+<h1>
+
+🎉 Happy Birthday Farah 🎉
+
+</h1>
+
+<p>
+
+May your life always be full of happiness,
+success and beautiful memories ❤️
+
+</p>
+
+<h2>
+
+🎂🎁🎈✨
+
+</h2>
+
+<button onclick="location.reload()">
+
+Play Again
+
+</button>
+
+</div>
+
+<script>
+
+let score=0;
+
+const playArea=document.getElementById("playArea");
+
+const scoreText=document.getElementById("score");
+
+const title=document.getElementById("title");
+
+const message=document.getElementById("message");
+
+function startGame(){
+
+document.getElementById("start").style.display="none";
+
+document.getElementById("game").style.display="flex";
+
+createHearts();
+
+}function createHearts(){
+
+for(let i=0;i<10;i++){
+
+let heart=document.createElement("div");
+
+heart.className="item";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*85+"%";
+
+heart.style.top=Math.random()*75+"%";
+
+heart.onclick=function(){
+
+heart.remove();
+
+score++;
+
+scoreText.innerHTML=score+" / 10";
+
+if(score==10){
+
+giftStage();
+
+}
+
+};
+
+playArea.appendChild(heart);
+
+}
+
+}
+
+function giftStage(){
+
+playArea.innerHTML="";
+
+title.innerHTML="🎁 Choose the correct gift";
+
+scoreText.innerHTML="";
+
+message.innerHTML="Only one gift hides your surprise ❤️";
+
+for(let i=0;i<3;i++){
+
+let gift=document.createElement("div");
+
+gift.className="item";
+
+gift.innerHTML="🎁";
+
+gift.style.left=(20+i*25)+"%";
+
+gift.style.top="40%";
+
+gift.onclick=function(){
+
+if(i==1){
+
+finishGame();
+
+}else{
+
+message.innerHTML="❌ Not this one... Try again Farah ❤️";
+
+gift.style.transform="scale(0.8)";
+
+setTimeout(()=>{
+
+gift.style.transform="scale(1)";
+
+},200);
+
+}
+
+};
+
+playArea.appendChild(gift);
+
+}
+
+}function finishGame(){
+
+document.getElementById("game").style.display="none";
+
+document.getElementById("finish").style.display="flex";
+
+for(let i=0;i<180;i++){
+
+let c=document.createElement("div");
+
+c.className="confetti";
+
+let items=["✨","🎊","💖","⭐","🎈"];
+
+c.innerHTML=items[Math.floor(Math.random()*items.length)];
+
+c.style.left=Math.random()*100+"%";
+
+c.style.top="-50px";
+
+c.style.animationDelay=(Math.random()*2)+"s";
+
+c.style.fontSize=(18+Math.random()*24)+"px";
+
+document.body.appendChild(c);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
